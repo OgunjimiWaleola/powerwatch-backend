@@ -26,7 +26,16 @@ SECRET_KEY = 'django-insecure-8%$6_cq4(21_&e-oi6wxc4*_r(2q8)$-kh^^15!vgelcu^7&gw
 DEBUG = True
 
 ALLOWED_HOSTS = []
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
 
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
 
 # Application definition
 
@@ -42,6 +51,7 @@ INSTALLED_APPS = [
     'areas',
     'reports',
     'outages',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
